@@ -169,9 +169,13 @@ class MiniPuzzleApp:
         self.moves_var.set(f"Moves: {self.moves}")
         self.render_board()
 
+        # Force update UI before checking for win
+        self.root.update_idletasks()
+
         # Win detection
         if self.current_order == self.correct_order:
-            messagebox.showinfo("Congrats!", f"Puzzle solved in {self.moves} moves 🎉")
+            # Delay message slightly so user sees final swap
+            self.root.after(100, lambda: messagebox.showinfo("Congrats!", f"Puzzle solved in {self.moves} moves 🎉"))
 
 def main():
     root = tk.Tk()
